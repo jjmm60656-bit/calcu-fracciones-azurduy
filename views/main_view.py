@@ -1,9 +1,9 @@
 """
-Main view.
+Vista principal.
 
-This module contains the graphical interface of the application.
-It uses Tkinter to display the calculator, comparator, sorter,
-results, errors, and operation history.
+Este módulo contiene la interfaz gráfica de la aplicación.
+Utiliza Tkinter para mostrar la calculadora, el comparador, el ordenador,
+los resultados, los errores y el historial de operaciones.
 """
 
 import tkinter as tk
@@ -14,14 +14,14 @@ from controllers.fraction_controller import FractionController
 
 class MainView:
     """
-    Main graphical interface for the fraction calculator project.
+    Interfaz gráfica principal del proyecto calculadora de fracciones.
 
-    This class represents the View in the MVC architecture.
-    It does not perform mathematical operations directly.
+    Esta clase representa la Vista en la arquitectura MVC.
+    No realiza operaciones matemáticas directamente.
     """
 
     def __init__(self):
-        """Initialize the main window and its components."""
+        """Inicializa la ventana principal y sus componentes."""
         self.controller = FractionController()
 
         self.window = tk.Tk()
@@ -44,7 +44,7 @@ class MainView:
         self._create_widgets()
 
     def _configure_styles(self):
-        """Configure visual styles for the interface."""
+        """Configura los estilos visuales de la interfaz."""
         style = ttk.Style()
         style.theme_use("clam")
 
@@ -115,7 +115,7 @@ class MainView:
         )
 
     def _create_widgets(self):
-        """Create and organize all interface widgets."""
+        """Crea y organiza todos los widgets de la interfaz."""
         main_frame = ttk.Frame(self.window, style="Main.TFrame")
         main_frame.pack(fill="both", expand=True, padx=24, pady=20)
 
@@ -125,7 +125,7 @@ class MainView:
         self._create_history_card(main_frame)
 
     def _create_header(self, parent):
-        """Create the application header."""
+        """Crea el encabezado de la aplicación."""
         title = ttk.Label(
             parent,
             text="Calculadora de Fracciones",
@@ -144,7 +144,7 @@ class MainView:
         subtitle.pack(anchor="w", pady=(2, 16))
 
     def _create_calculator_card(self, parent):
-        """Create the calculator and comparator section."""
+        """Crea la sección de calculadora y comparador."""
         card = ttk.Frame(parent, style="Card.TFrame")
         card.pack(fill="x", pady=(0, 16), ipady=12)
 
@@ -163,7 +163,7 @@ class MainView:
         self._create_result_labels(card)
 
     def _create_fraction_inputs(self, parent):
-        """Create input fields for the two fractions."""
+        """Crea los campos de entrada para las dos fracciones."""
         first_label = ttk.Label(
             parent,
             text="Primera fracción:",
@@ -192,7 +192,7 @@ class MainView:
         hint_label.grid(row=1, column=2, sticky="w")
 
     def _create_operation_buttons(self, parent):
-        """Create arithmetic and comparison buttons."""
+        """Crea los botones de operaciones aritméticas y comparación."""
         button_frame = ttk.Frame(parent, style="Card.TFrame")
         button_frame.pack(anchor="w", padx=18, pady=12)
 
@@ -224,7 +224,7 @@ class MainView:
         clear_button.pack(side="left")
 
     def _create_result_labels(self, parent):
-        """Create labels used to show calculation results."""
+        """Crea las etiquetas usadas para mostrar los resultados de los cálculos."""
         self.result_label = ttk.Label(
             parent,
             text="Resultado: -",
@@ -254,7 +254,7 @@ class MainView:
         self.compare_label.pack(anchor="w", padx=18, pady=(2, 10))
 
     def _create_sorter_card(self, parent):
-        """Create the fraction sorter section."""
+        """Crea la sección del ordenador de fracciones."""
         card = ttk.Frame(parent, style="Card.TFrame")
         card.pack(fill="x", pady=(0, 16), ipady=12)
 
@@ -307,7 +307,7 @@ class MainView:
         self.sort_result_label.pack(anchor="w", padx=18, pady=(12, 10))
 
     def _create_history_card(self, parent):
-        """Create the operation history section."""
+        """Crea la sección del historial de operaciones."""
         card = ttk.Frame(parent, style="Card.TFrame")
         card.pack(fill="both", expand=True, ipady=12)
 
@@ -339,10 +339,10 @@ class MainView:
 
     def _calculate(self, operator):
         """
-        Send calculation data to the controller and show the result.
+        Envía los datos del cálculo al controlador y muestra el resultado.
 
         Args:
-            operator (str): Arithmetic operator selected by the user.
+            operator (str): Operador aritmético seleccionado por el usuario.
         """
         first_text = self.first_fraction_entry.get()
         second_text = self.second_fraction_entry.get()
@@ -370,7 +370,7 @@ class MainView:
             self._show_calculator_error(response["error"])
 
     def _compare(self):
-        """Compare two fractions using the controller."""
+        """Compara dos fracciones usando el controlador."""
         first_text = self.first_fraction_entry.get()
         second_text = self.second_fraction_entry.get()
 
@@ -386,10 +386,10 @@ class MainView:
 
     def _sort_fractions(self, descending):
         """
-        Sort fractions using the controller.
+        Ordena las fracciones usando el controlador.
 
         Args:
-            descending (bool): Defines the sorting direction.
+            descending (bool): Define la dirección del ordenamiento.
         """
         text = self.sort_entry.get()
 
@@ -414,10 +414,10 @@ class MainView:
 
     def _show_calculator_error(self, message):
         """
-        Show an error message in the calculator section.
+        Muestra un mensaje de error en la sección de la calculadora.
 
         Args:
-            message (str): Error message to display.
+            message (str): Mensaje de error a mostrar.
         """
         self.result_label.configure(
             text=f"Error: {message}",
@@ -429,15 +429,15 @@ class MainView:
 
     def _add_to_history(self, text):
         """
-        Add a text item to the operation history.
+        Agrega un elemento de texto al historial de operaciones.
 
         Args:
-            text (str): Text to add to the history list.
+            text (str): Texto a agregar a la lista del historial.
         """
         self.history_listbox.insert(tk.END, text)
 
     def _clear_calculator(self):
-        """Clear calculator inputs and result labels."""
+        """Limpia los campos de entrada y las etiquetas de resultado de la calculadora."""
         self.first_fraction_entry.delete(0, tk.END)
         self.second_fraction_entry.delete(0, tk.END)
 
@@ -450,7 +450,7 @@ class MainView:
         self.compare_label.configure(text="Comparación: -")
 
     def _clear_sorter(self):
-        """Clear sorter input and result label."""
+        """Limpia el campo de entrada y la etiqueta de resultado del ordenador."""
         self.sort_entry.delete(0, tk.END)
 
         self.sort_result_label.configure(
@@ -459,9 +459,9 @@ class MainView:
         )
 
     def _clear_history(self):
-        """Clear the operation history."""
+        """Limpia el historial de operaciones."""
         self.history_listbox.delete(0, tk.END)
 
     def run(self):
-        """Run the Tkinter main loop."""
+        """Ejecuta el bucle principal de Tkinter."""
         self.window.mainloop()
