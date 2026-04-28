@@ -1,8 +1,8 @@
 """
-Unit tests for the fraction calculator project.
+Pruebas unitarias para el proyecto de calculadora de fracciones.
 
-These tests verify the correct behavior of the Fraction model
-and the FractionController.
+Estas pruebas verifican el comportamiento correcto del modelo Fraction
+y del FractionController.
 """
 
 import unittest
@@ -12,27 +12,27 @@ from models.fraction import Fraction, parse_fraction_list, sort_fractions
 
 
 class TestFractionModel(unittest.TestCase):
-    """Tests for the Fraction model."""
+    """Pruebas para el modelo Fraction."""
 
     def test_fraction_is_simplified(self):
-        """Test that a fraction is automatically simplified."""
+        """Prueba que una fracción se simplifica automáticamente."""
         fraction = Fraction(2, 4)
 
         self.assertEqual(str(fraction), "1/2")
 
     def test_fraction_with_negative_denominator(self):
-        """Test that the negative sign is moved to the numerator."""
+        """Prueba que el signo negativo se mueve al numerador."""
         fraction = Fraction(1, -2)
 
         self.assertEqual(str(fraction), "-1/2")
 
     def test_denominator_cannot_be_zero(self):
-        """Test that a zero denominator raises an error."""
+        """Prueba que un denominador igual a cero lanza un error."""
         with self.assertRaises(ValueError):
             Fraction(5, 0)
 
     def test_add_fractions(self):
-        """Test fraction addition."""
+        """Prueba la suma de fracciones."""
         first_fraction = Fraction.from_string("1/2")
         second_fraction = Fraction.from_string("3/4")
 
@@ -41,7 +41,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(str(result), "5/4")
 
     def test_subtract_fractions(self):
-        """Test fraction subtraction."""
+        """Prueba la resta de fracciones."""
         first_fraction = Fraction.from_string("5/6")
         second_fraction = Fraction.from_string("1/3")
 
@@ -50,7 +50,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(str(result), "1/2")
 
     def test_multiply_fractions(self):
-        """Test fraction multiplication."""
+        """Prueba la multiplicación de fracciones."""
         first_fraction = Fraction.from_string("2/5")
         second_fraction = Fraction.from_string("4/7")
 
@@ -59,7 +59,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(str(result), "8/35")
 
     def test_divide_fractions(self):
-        """Test fraction division."""
+        """Prueba la división de fracciones."""
         first_fraction = Fraction.from_string("8/9")
         second_fraction = Fraction.from_string("2/3")
 
@@ -68,7 +68,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(str(result), "4/3")
 
     def test_division_by_zero_fraction(self):
-        """Test that division by a zero fraction raises an error."""
+        """Prueba que dividir por una fracción de valor cero lanza un error."""
         first_fraction = Fraction.from_string("1/2")
         second_fraction = Fraction.from_string("0/3")
 
@@ -76,18 +76,18 @@ class TestFractionModel(unittest.TestCase):
             first_fraction.divide(second_fraction)
 
     def test_fraction_from_integer(self):
-        """Test that an integer can be converted into a fraction."""
+        """Prueba que un número entero puede convertirse en fracción."""
         fraction = Fraction.from_string("5")
 
         self.assertEqual(str(fraction), "5")
 
     def test_invalid_fraction_format(self):
-        """Test that an invalid fraction format raises an error."""
+        """Prueba que un formato de fracción inválido lanza un error."""
         with self.assertRaises(ValueError):
             Fraction.from_string("hello")
 
     def test_parse_fraction_list(self):
-        """Test conversion from text to a list of fractions."""
+        """Prueba la conversión de texto a una lista de fracciones."""
         fractions = parse_fraction_list("1/2, 3/4, 2/3")
 
         self.assertEqual(len(fractions), 3)
@@ -96,7 +96,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(str(fractions[2]), "2/3")
 
     def test_sort_fractions_ascending(self):
-        """Test sorting fractions from smallest to greatest."""
+        """Prueba el ordenamiento de fracciones de menor a mayor."""
         fractions = parse_fraction_list("3/4, 1/2, 5/6, 2/3")
         ordered_fractions = sort_fractions(fractions)
 
@@ -105,7 +105,7 @@ class TestFractionModel(unittest.TestCase):
         self.assertEqual(result, "1/2, 2/3, 3/4, 5/6")
 
     def test_sort_fractions_descending(self):
-        """Test sorting fractions from greatest to smallest."""
+        """Prueba el ordenamiento de fracciones de mayor a menor."""
         fractions = parse_fraction_list("3/4, 1/2, 5/6, 2/3")
         ordered_fractions = sort_fractions(fractions, reverse=True)
 
@@ -115,55 +115,55 @@ class TestFractionModel(unittest.TestCase):
 
 
 class TestFractionController(unittest.TestCase):
-    """Tests for the FractionController."""
+    """Pruebas para el FractionController."""
 
     def setUp(self):
-        """Create the controller before each test."""
+        """Crea el controlador antes de cada prueba."""
         self.controller = FractionController()
 
     def test_controller_addition(self):
-        """Test addition using the controller."""
+        """Prueba la suma usando el controlador."""
         response = self.controller.calculate("1/2", "3/4", "+")
 
         self.assertTrue(response["success"])
         self.assertEqual(response["result"], "5/4")
 
     def test_controller_subtraction(self):
-        """Test subtraction using the controller."""
+        """Prueba la resta usando el controlador."""
         response = self.controller.calculate("5/6", "1/3", "-")
 
         self.assertTrue(response["success"])
         self.assertEqual(response["result"], "1/2")
 
     def test_controller_multiplication(self):
-        """Test multiplication using the controller."""
+        """Prueba la multiplicación usando el controlador."""
         response = self.controller.calculate("2/5", "4/7", "*")
 
         self.assertTrue(response["success"])
         self.assertEqual(response["result"], "8/35")
 
     def test_controller_division(self):
-        """Test division using the controller."""
+        """Prueba la división usando el controlador."""
         response = self.controller.calculate("8/9", "2/3", "/")
 
         self.assertTrue(response["success"])
         self.assertEqual(response["result"], "4/3")
 
     def test_controller_invalid_fraction(self):
-        """Test invalid input using the controller."""
+        """Prueba una entrada inválida usando el controlador."""
         response = self.controller.calculate("abc", "1/2", "+")
 
         self.assertFalse(response["success"])
 
     def test_controller_compare_equal_fractions(self):
-        """Test comparison of equal fractions."""
+        """Prueba la comparación de fracciones iguales."""
         response = self.controller.compare("1/2", "2/4")
 
         self.assertTrue(response["success"])
         self.assertIn("equal", response["result"])
 
     def test_controller_sort_ascending(self):
-        """Test ascending order using the controller."""
+        """Prueba el ordenamiento ascendente usando el controlador."""
         response = self.controller.order_fractions(
             "3/4, 1/2, 5/6, 2/3"
         )
@@ -172,7 +172,7 @@ class TestFractionController(unittest.TestCase):
         self.assertEqual(response["result"], "1/2, 2/3, 3/4, 5/6")
 
     def test_controller_sort_descending(self):
-        """Test descending order using the controller."""
+        """Prueba el ordenamiento descendente usando el controlador."""
         response = self.controller.order_fractions(
             "3/4, 1/2, 5/6, 2/3",
             descending=True,

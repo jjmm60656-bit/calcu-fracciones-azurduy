@@ -1,9 +1,9 @@
 """
-Fraction controller.
+Controlador de fracciones.
 
-This module connects the user interface with the fraction model.
-It receives text input from the view, processes it using the model,
-and returns formatted results or error messages.
+Este módulo conecta la interfaz de usuario con el modelo de fracciones.
+Recibe texto de entrada desde la vista, lo procesa usando el modelo,
+y devuelve resultados formateados o mensajes de error.
 """
 
 from models.fraction import Fraction, parse_fraction_list, sort_fractions
@@ -11,23 +11,23 @@ from models.fraction import Fraction, parse_fraction_list, sort_fractions
 
 class FractionController:
     """
-    Controller for fraction operations.
+    Controlador para operaciones con fracciones.
 
-    This class handles calculations, comparisons, and sorting operations.
-    It does not contain graphical interface code.
+    Esta clase maneja cálculos, comparaciones y operaciones de ordenamiento.
+    No contiene código de interfaz gráfica.
     """
 
     def calculate(self, first_text: str, second_text: str, operator: str):
         """
-        Perform an arithmetic operation between two fractions.
+        Realiza una operación aritmética entre dos fracciones.
 
         Args:
-            first_text (str): First fraction entered by the user.
-            second_text (str): Second fraction entered by the user.
-            operator (str): Arithmetic operator: "+", "-", "*", or "/".
+            first_text (str): Primera fracción ingresada por el usuario.
+            second_text (str): Segunda fracción ingresada por el usuario.
+            operator (str): Operador aritmético: "+", "-", "*" o "/".
 
         Returns:
-            dict: Operation result or error message.
+            dict: Resultado de la operación o mensaje de error.
         """
         try:
             first_fraction = Fraction.from_string(first_text)
@@ -63,18 +63,18 @@ class FractionController:
         operator: str,
     ):
         """
-        Apply the selected arithmetic operation.
+        Aplica la operación aritmética seleccionada.
 
         Args:
-            first_fraction (Fraction): First fraction object.
-            second_fraction (Fraction): Second fraction object.
-            operator (str): Arithmetic operator.
+            first_fraction (Fraction): Objeto de la primera fracción.
+            second_fraction (Fraction): Objeto de la segunda fracción.
+            operator (str): Operador aritmético.
 
         Returns:
-            Fraction: Result of the operation.
+            Fraction: Resultado de la operación.
 
         Raises:
-            ValueError: If the operator is invalid.
+            ValueError: Si el operador es inválido.
         """
         if operator == "+":
             return first_fraction.add(second_fraction)
@@ -88,29 +88,29 @@ class FractionController:
         if operator == "/":
             return first_fraction.divide(second_fraction)
 
-        raise ValueError("Invalid operator.")
+        raise ValueError("Operador inválido.")
 
     def compare(self, first_text: str, second_text: str):
         """
-        Compare two fractions.
+        Compara dos fracciones.
 
         Args:
-            first_text (str): First fraction entered by the user.
-            second_text (str): Second fraction entered by the user.
+            first_text (str): Primera fracción ingresada por el usuario.
+            second_text (str): Segunda fracción ingresada por el usuario.
 
         Returns:
-            dict: Comparison result or error message.
+            dict: Resultado de la comparación o mensaje de error.
         """
         try:
             first_fraction = Fraction.from_string(first_text)
             second_fraction = Fraction.from_string(second_text)
 
             if first_fraction == second_fraction:
-                message = f"{first_fraction} is equal to {second_fraction}"
+                message = f"{first_fraction} es igual a {second_fraction}"
             elif first_fraction > second_fraction:
-                message = f"{first_fraction} is greater than {second_fraction}"
+                message = f"{first_fraction} es mayor que {second_fraction}"
             else:
-                message = f"{first_fraction} is less than {second_fraction}"
+                message = f"{first_fraction} es menor que {second_fraction}"
 
             return {
                 "success": True,
@@ -125,14 +125,14 @@ class FractionController:
 
     def order_fractions(self, text: str, descending: bool = False):
         """
-        Sort multiple fractions.
+        Ordena múltiples fracciones.
 
         Args:
-            text (str): Fractions separated by commas.
-            descending (bool): If True, sorts from greatest to smallest.
+            text (str): Fracciones separadas por comas.
+            descending (bool): Si es True, ordena de mayor a menor.
 
         Returns:
-            dict: Ordered fractions or error message.
+            dict: Fracciones ordenadas o mensaje de error.
         """
         try:
             fractions = parse_fraction_list(text)
